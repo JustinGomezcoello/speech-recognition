@@ -30,5 +30,4 @@ Due to browser security restrictions with the Microphone API, this project must 
 
 **Justin Gomezcoello**
 
----
-*Created for Web Engineering Progress 2*
+
