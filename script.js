@@ -1,17 +1,19 @@
 window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (!window.SpeechRecognition) {
-  alert("Lo siento, tu navegador no soporta reconocimiento de voz. Por favor usa Google Chrome.");
+  alert("Usa otro navegador");
 } else {
   const recognition = new SpeechRecognition();
-  recognition.interimResults = true;
+  recognition.interimResults = true; //to show the results
   recognition.lang = 'es-ES';
 
+
+  //dinamic ontainer
   let p = document.createElement('p');
   p.classList.add('transcript-line');
   const words = document.querySelector('.words');
   words.appendChild(p);
-
+  //convert the object to a text
   recognition.addEventListener('result', e => {
     const transcript = Array.from(e.results)
       .map(result => result[0])
@@ -31,7 +33,7 @@ if (!window.SpeechRecognition) {
       // Scroll to bottom
       words.scrollTop = words.scrollHeight;
 
-      // Log to console as requested
+      // Logs console
       console.log("Transcripción final:", poopScript);
       if (poopScript.toLowerCase().includes('videojuegos') || poopScript.includes('🎮')) {
         console.log("¡Se detectó la palabra mágica! 🎮");
